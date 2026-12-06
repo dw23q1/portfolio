@@ -11,7 +11,7 @@
 /* VOICE: a gallery walk. Each piece gets a room, and the room is mostly air.
    IDEA: an exhibition you scroll through: one screen per room, the wall colour changes at every door.
    PICTURE: the posts and photographs themselves, large but never edge to edge; Big Mac as one large poster on a blur of itself.
-   COLOUR: paper and ink; the Big Mac poster's own colours, blurred; a night room for the Chinese series; Intellect blue for the last room.
+   COLOUR: paper and ink; a dark espresso room for the Big Mac poster; a night room for the Chinese series; Intellect blue for the last room.
    TYPE: Archivo wide 900 for rooms, Instrument Serif italic as the second voice, Inter for labels.
    LAYOUT: full-height rooms with wide margins; a sideways track for the English series; three drifting columns; chosen photographs fitted edge to edge by their shapes. */
 @property --bg{syntax:'<color>';inherits:true;initial-value:#F4F3F0}
@@ -25,6 +25,7 @@
   --red:#E0402A;--yellow:#F2B705;--blue:#2251D8;
   transition:--bg .9s cubic-bezier(.4,0,.2,1),--fg .9s cubic-bezier(.4,0,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-room=bm]{--bg:#221D1A;--fg:#F6F1EA}
 :root[data-room=night]{--bg:#101010;--fg:#F2F0EC}
 :root[data-room=blue]{--bg:#2251D8;--fg:#FFFFFF}
 *{box-sizing:border-box;min-width:0}
@@ -57,10 +58,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cue i{width:1px;height:44px;background:currentColor;animation:cue 2.2s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* room 2: Big Mac, one large poster on a blur of itself; the inner pages wait below the title */
-.bm{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,6vw,110px);padding:clamp(110px,15vh,160px) var(--pad) clamp(110px,16vh,170px);color:#fff;overflow:hidden;isolation:isolate}
-.bm-bg{position:absolute;inset:0;z-index:-1;background:#2a2a30 url(img/work/bm_blur.jpg) center/cover no-repeat;transform:scale(1.08);
-  -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+/* room 2: Big Mac, one large poster in a dark espresso room; the inner pages wait below the title */
+.bm{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,6vw,110px);padding:clamp(110px,15vh,160px) var(--pad) clamp(110px,16vh,170px);color:var(--fg)}
 .bm .meta{font:12px/1.5 var(--mono);opacity:.8}
 .bm h2{margin:22px 0 0;font:900 clamp(36px,3.7vw,74px)/.96 var(--disp);font-stretch:108%;text-transform:uppercase;letter-spacing:-.025em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .bm h2 em{font-style:normal;color:#FFD23F}
@@ -189,8 +188,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </section>
 
-<section class="bm" id="work" data-room="">
-  <div class="bm-bg" aria-hidden="true"></div>
+<section class="bm" id="work" data-room="bm">
   <div>
     <div class="meta">Featured · Chinese series · Intellect IP Group, 2025</div>
     <h2 class="sp" id="bmT"></h2>
