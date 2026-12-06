@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Wei — Visual Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a gallery walk. Each piece gets a room, and the room is mostly air.
+   IDEA: an exhibition you scroll through: one screen per room, the wall colour changes at every door.
+   PICTURE: the posts and photographs themselves, large but never edge to edge; Big Mac as one large poster on a blur of itself.
+   COLOUR: paper and ink; the Big Mac poster's own colours, blurred; a night room for the Chinese series; Intellect blue for the last room.
+   TYPE: Archivo wide 900 for rooms, Instrument Serif italic as the second voice, Inter for labels.
+   LAYOUT: full-height rooms with wide margins; a sideways track for the English series; three drifting columns; chosen photographs fitted edge to edge by their shapes. */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#F4F3F0}
+@property --fg{syntax:'<color>';inherits:true;initial-value:#121212}
+:root{color-scheme:light dark;
+  --bg:light-dark(#F4F3F0,#0F0F0E);--fg:light-dark(#121212,#ECEAE6);
+  --mute:color-mix(in oklab,var(--fg) 55%,var(--bg));--line:color-mix(in oklab,var(--fg) 14%,var(--bg));
+  --pad:clamp(20px,6vw,120px);
+  --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--disp:"Archivo","Arial Narrow",Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --red:#E0402A;--yellow:#F2B705;--blue:#2251D8;
+  transition:--bg .9s cubic-bezier(.4,0,.2,1),--fg .9s cubic-bezier(.4,0,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-room=night]{--bg:#101010;--fg:#F2F0EC}
+:root[data-room=blue]{--bg:#2251D8;--fg:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.sp .w>span{display:inline-block}
+
+/* header: always readable, whatever the room colour */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:22px var(--pad);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.top a{pointer-events:auto}
+.name{font:800 18px/1 var(--disp);font-stretch:80%;text-transform:uppercase;letter-spacing:.01em}
+.top nav{margin-left:auto;display:flex;gap:clamp(14px,2.6vw,40px);font-size:13px}
+.top nav sup{font:10px var(--mono);margin-left:3px;opacity:.7}
+
+/* room 1: hero */
+.hero{position:relative;min-height:88svh;padding:clamp(96px,16vh,160px) var(--pad) clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{position:relative;z-index:1;margin:0;font-weight:400}
+.hero h1 .a{display:block;font:900 clamp(44px,10.2vw,196px)/.9 var(--disp);font-stretch:122%;text-transform:uppercase;letter-spacing:-.035em}
+.hero h1 .b{display:block;font:400 italic clamp(50px,11.4vw,218px)/1 var(--serif);letter-spacing:-.02em}
+.hero h1 .amp{color:var(--red)}.hero h1 em{font-style:inherit;color:var(--blue)}
+.hero-f{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-top:clamp(24px,5vh,56px)}
+.hero-f p{margin:0;max-width:44ch;color:var(--mute)}
+.hero-f p b{color:var(--fg);font-weight:500}
+.cue{display:flex;align-items:center;gap:12px;font:12px var(--mono);color:var(--mute)}
+.cue i{width:1px;height:44px;background:currentColor;animation:cue 2.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* room 2: Big Mac, one large poster on a blur of itself; the inner pages wait below the title */
+.bm{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,6vw,110px);padding:clamp(110px,15vh,160px) var(--pad) clamp(110px,16vh,170px);color:#fff;overflow:hidden;isolation:isolate}
+.bm-bg{position:absolute;inset:0;z-index:-1;background:#2a2a30 url(img/work/bm_blur.jpg) center/cover no-repeat;transform:scale(1.08);
+  -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+.bm .meta{font:12px/1.5 var(--mono);opacity:.8}
+.bm h2{margin:22px 0 0;font:900 clamp(36px,3.7vw,74px)/.96 var(--disp);font-stretch:108%;text-transform:uppercase;letter-spacing:-.025em;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.bm h2 em{font-style:normal;color:#FFD23F}
+.bm .d{margin:26px 0 0;max-width:40ch;font:400 clamp(15px,1.15vw,18px)/1.6 var(--sans);opacity:.9}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);max-width:min(600px,100%);margin-top:clamp(32px,6vh,64px)}
+.pages button{display:block;overflow:hidden;box-shadow:0 18px 44px -14px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.pages button:hover,.pages button:focus-visible{transform:translateY(-8px)}
+.pages img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;-webkit-user-drag:none}
+.pages-l{margin-top:14px;font:12px var(--mono);opacity:.8}
+.poster{display:block;width:min(42vw,calc(80vh * .75));aspect-ratio:3/4;overflow:hidden;box-shadow:0 50px 120px -30px rgba(0,0,0,.6)}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
+.poster:hover img,.poster:focus-visible img{transform:scale(1.03)}
+
+/* room 3: English series, a sideways track you swipe, drag or step through */
+.en{padding:clamp(110px,16vh,170px) 0 clamp(64px,10vh,110px)}
+.en-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:0 var(--pad);margin-bottom:clamp(36px,6vh,64px)}
+.en-h h2,.zh-h h2{margin:0;font:900 clamp(46px,6.6vw,132px)/.9 var(--disp);font-stretch:120%;text-transform:uppercase;letter-spacing:-.03em}
+.en-h p,.zh-h p{margin:20px 0 0;max-width:38ch;color:var(--mute)}
+.hs{display:flex;gap:clamp(24px,3.4vw,60px);padding:0 var(--pad) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;cursor:grab;outline-offset:-2px}
+.hs.drag{cursor:grabbing;scroll-snap-type:none}
+.hs.drag .cv{pointer-events:none}
+.hs>*{flex:none;scroll-snap-align:start}
+.en .card{width:min(68vh,74vw)}
+.bar{height:2px;margin:0 var(--pad);background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fg);transition:transform .15s linear}
+
+/* cards: the poster, large, with its title; click to open every page */
+.card{margin:0}
+.cv{display:block;width:100%;aspect-ratio:var(--ar);overflow:hidden;background:var(--line);box-shadow:0 30px 70px -30px rgba(0,0,0,.45)}
+.cv img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
+.cv:hover img,.cv:focus-visible img{transform:scale(1.04)}
+.ec .cv{position:relative;cursor:default}
+.ec .cv:hover img{transform:none}
+.slides{display:flex;height:100%;transition:transform .55s cubic-bezier(.25,.8,.25,1);will-change:transform;backface-visibility:hidden}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;transition:none}
+.nv{position:absolute;top:50%;z-index:1;width:40px;height:40px;margin-top:-20px;border-radius:50%;display:grid;place-items:center;background:rgba(18,18,18,.22);color:rgba(255,255,255,.9);opacity:.6;transition:opacity .3s,background .3s}
+.nv.prev{left:12px}.nv.next{right:12px}
+.cv:hover .nv,.nv:focus-visible{opacity:1}
+.nv:hover{background:rgba(18,18,18,.42)}
+.nv:disabled{opacity:0!important;pointer-events:none}
+.nv svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.zh .nv{width:34px;height:34px;margin-top:-17px}.zh .nv.prev{left:8px}.zh .nv.next{right:8px}.zh .nv svg{width:13px;height:13px}
+.hs::-webkit-scrollbar{display:none}
+.card figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;font-size:15px}
+.card figcaption b{font-weight:500}
+.card figcaption .n{flex:none;font:12px var(--mono);color:var(--mute)}
+
+/* room 4: Chinese series at night, three drifting columns */
+.zh{padding:clamp(96px,13vh,150px) var(--pad) clamp(80px,12vh,140px)}
+.zh-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(40px,7vh,80px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3.4vw,64px);align-items:start}
+.col{display:flex;flex-direction:column;gap:clamp(40px,7vh,80px)}
+.col:nth-child(2){padding-top:8vh}.col:nth-child(3){padding-top:3vh}
+
+/* room 5: photographs, chosen ones, fitted together by their shapes */
+.ph-h{padding:clamp(120px,20vh,220px) var(--pad) 0}
+.ph-h h2{margin:0;font:400 italic clamp(72px,16vw,320px)/.85 var(--serif);letter-spacing:-.03em}
+.ph-h .row{margin-top:clamp(24px,4vh,44px)}
+.ph-h .row p{margin:0;color:var(--mute)}
+.wall{padding:clamp(40px,7vh,80px) var(--pad) clamp(96px,16vh,180px)}
+#wall{display:flex;flex-wrap:wrap;gap:10px}
+.ph{position:relative;margin:0;overflow:hidden;background:var(--line)}
+.ph>button{display:block;width:100%;height:100%}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
+.ph:hover img{transform:scale(1.035)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:32px 14px 12px;font:12px var(--mono);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:opacity .3s;pointer-events:none}
+.ph:hover figcaption,.ph:focus-within figcaption{opacity:1}
+.sw{display:flex;gap:3px;pointer-events:auto}
+.sw button{width:14px;height:14px;cursor:copy}
+
+/* room 6: info, in Intellect blue */
+.info{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:12vh;padding:clamp(120px,20vh,220px) var(--pad) 32px}
+.info h2{margin:0;font:400 italic clamp(48px,7vw,132px)/1 var(--serif);letter-spacing:-.02em}
+.info dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:0}
+.info dt{font:11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--yellow)}
+.info dd{margin:6px 0 0;max-width:30ch}
+.mark{display:block;font:900 clamp(40px,11.2vw,240px)/.8 var(--disp);font-stretch:118%;text-transform:uppercase;letter-spacing:-.045em;color:var(--yellow);white-space:nowrap}
+.info small{display:block;margin-top:18px;font-size:12px;opacity:.72}
+
+/* viewer */
+.lb{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#bbb;display:grid;grid-template-rows:auto minmax(0,1fr);opacity:0;transition:opacity .2s}
+.lb.on{opacity:1}
+.lb-bar{display:flex;gap:16px;align-items:baseline;padding:16px var(--pad)}
+#lbN{font:12px/1.5 var(--mono)}
+.lb-bar .cap{color:#fff}
+.lb-sw{display:flex;gap:4px;align-self:center}.lb-sw button{width:16px;height:16px;cursor:copy}
+.fly{position:fixed;z-index:150;object-fit:cover;pointer-events:none;margin:0}
+.lb-bar .x{margin-left:auto;color:#aaa;min-height:44px}.lb-bar .x:hover{color:#fff}
+.lb-stage{position:relative;display:grid;place-items:center;padding:0 var(--pad) 24px;touch-action:pan-y;min-height:0}
+.lb-stage img{position:absolute;left:var(--pad);top:0;width:calc(100% - 2 * var(--pad));height:calc(100% - 24px);object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lb-prev,.lb-next{position:absolute;top:0;bottom:0;width:34%;cursor:w-resize}
+.lb-prev{left:0}.lb-next{right:0;cursor:e-resize}
+
+@media (max-width:900px){
+  .info dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .top{padding:18px var(--pad)}
+  .top nav{gap:14px}
+  .bm{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:110px 150px}
+  .poster{width:100%;order:-1}
+  .en .card{width:80vw}
+  .nv{opacity:.75}.nv.prev{left:8px}.nv.next{right:8px}
+  .zh .nv{width:32px;height:32px;margin-top:-16px}.zh .nv.prev{left:5px}.zh .nv.next{right:5px}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
+  .col{display:contents}
+  #wall{gap:6px}
+  .info dl{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){:root{transition:none}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="#top">Daniel Wei</a>
+  <nav aria-label="Sections"><a href="#work">Work<sup id="nW"></sup></a><a href="#photos">Photographs<sup id="nP"></sup></a><a href="#info">Info</a></nav>
+</header>
+
+<main>
+<section class="hero" id="top" data-room="">
+  <h1 class="sp" id="h1"><span class="a">Graphic design</span> <span class="b"><span class="amp">&amp;</span> photo<em>graphy</em></span></h1>
+  <div class="hero-f">
+    <p><b>Portfolio for Junior Graphic Designer, Change &amp; Experience.</b> Social posts in English and Chinese for Intellect IP Group, and photographs edited in Lightroom.</p>
+    <span class="cue"><i></i>Scroll</span>
+  </div>
+</section>
+
+<section class="bm" id="work" data-room="">
+  <div class="bm-bg" aria-hidden="true"></div>
+  <div>
+    <div class="meta">Featured · Chinese series · Intellect IP Group, 2025</div>
+    <h2 class="sp" id="bmT"></h2>
+    <p class="d" id="bmD"></p>
+    <div class="pages" id="pages"></div>
+    <div class="pages-l" id="pagesL"></div>
+  </div>
+  <button type="button" class="poster" id="poster"></button>
+</section>
+
+<section class="en" data-room="">
+  <div class="en-h"><div><h2 class="sp">English series</h2><p id="enP"></p></div></div>
+  <div class="hs" id="hs" tabindex="0" role="region" aria-label="English series, scroll sideways"></div>
+  <div class="bar" aria-hidden="true"><i id="enBar"></i></div>
+</section>
+
+<section class="zh" data-room="night">
+  <div class="zh-h"><h2 class="sp">Chinese series</h2><p id="zhP"></p></div>
+  <div class="cols" id="cols"><div class="col"></div><div class="col"></div><div class="col"></div></div>
+</section>
+
+<section id="photos" data-room="">
+  <div class="ph-h">
+    <h2 class="sp">Photographs</h2>
+    <div class="row"><p id="phP"></p></div>
+  </div>
+  <div class="wall"><div id="wall"></div></div>
+</section>
+
+<section class="info" id="info" data-room="blue">
+  <h2 class="sp">Thank you for looking.</h2>
+  <dl>
+    <div><dt>Work</dt><dd>70 static posts and 11 short videos for Intellect IP Group, July to September 2025. English and Chinese series shown.</dd></div>
+    <div><dt>Tools</dt><dd>Canva, Adobe Lightroom</dd></div>
+    <div><dt>Cameras</dt><dd>Fujifilm X100VI, Hasselblad X2D, Ricoh GR IIIx, iPhone</dd></div>
+    <div><dt>Contact</dt><dd>Details in my Hatch application</dd></div>
+  </dl>
+  <div><span class="mark" aria-hidden="true">Daniel Wei</span><small>Posts made for Intellect IP Group, shown as portfolio work. Photographs © Daniel Wei.</small></div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lb-bar"><span id="lbN"></span><span class="cap" id="lbCap"></span><span class="lb-sw" id="lbSw"></span><button class="x" id="lbX" type="button">Close</button></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""><button class="lb-prev" id="lbP" type="button" aria-label="Previous"></button><button class="lb-next" id="lbNx" type="button" aria-label="Next"></button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---------- data ---------- */
+const ids=(k,n)=>Array.from({length:n},(_,i)=>k+(i+1));
+/* [name, slide ids, accent, Chinese title, language, feature] */
+const SETS=[
+ ["Big Mac trademark loss",ids("bm",4),"red","“Big Mac” trademark lost? McDonald’s trips up","zh",{t:'“Big Mac” trademark lost? <em>McDonald’s trips up.</em>',d:'McDonald’s lost its exclusive hold on “Big Mac” in Europe. A cover, then three pages on the case and what it teaches.'}],
+ ["Apple vs Apple Cinemas",["apple1","apple2","apple3","apple4","apple5"],"yellow","","en"],
+ ["First to file",["ftf1","ftf2","ftf3","ftf4","ftf5","ftf6"],"blue","","en"],
+ ["Patent deadlines",["deadline1","deadline2","deadline3","deadline4"],"orange","","en"],
+ ["Singapore fee rise",["sg1","sg2","sg3","sg4","sg5"],"red","","en"],
+ ["Xai vs xAI",["xai1","xai2","xai3","xai4","xai5"],"teal","","en"],
+ ["Disney & Universal vs Midjourney",["mj1","mj2","mj3"],"violet","","en"],
+ ["Xai vs xAI",ids("xc",5),"slate","Xai vs xAI: the trademark war is on","zh"],
+ ["Labubu vs Lafufu",ids("lb",3),"yellow","Labubu or Lafufu: can you tell?","zh"],
+ ["United Airlines vs Kiwi.com",ids("ua",4),"teal","United Airlines vs Kiwi.com: infringement?","zh"],
+ ["Roblox opens IP licensing",ids("rb",3),"green","Roblox opens its IP licensing platform","zh"],
+ ["Disney & Universal vs Midjourney",ids("mc",2),"violet","AI’s biggest blunder: Disney & Universal vs Midjourney","zh"],
+ ["Singapore fee rise",ids("sc",3),"blue","Singapore’s IP office raises its fees","zh"],
+];
+const M={A1:[1800,1200,'X100VI','2024'],A2:[1800,1350,'iPhone','2023'],A3:[1350,1800,'X100VI','2024'],A4:[1800,1161,'X100VI','2024'],A5:[1800,1200,'X100VI','2024'],A7:[1200,1800,'X100VI','2024'],A8:[1800,1200,'X100VI','2024'],A9:[1200,1800,'X100VI','2024'],B1:[1200,1800,'X100VI','2024'],B5:[1800,1200,'X100VI','2024'],B7:[1200,1800,'X100VI','2024'],B8:[1200,1800,'X100VI','2024'],C1:[1200,1800,'X100VI','2024'],C2:[1200,1800,'X100VI','2024'],C3:[1200,1800,'X100VI','2024'],C4:[1800,1200,'X100VI','2024'],C5:[1800,1200,'X100VI','2024'],C6:[1200,1800,'X100VI','2024'],C7:[1200,1800,'X100VI','2024'],C10:[1800,1200,'X100VI','2024'],C11:[1200,1800,'X100VI','2024'],C13:[1200,1800,'X100VI','2024'],D0:[1800,1200,'X100VI','2024'],D3:[1800,1200,'X100VI','2024'],D9:[1800,1200,'X100VI','2024'],D10:[1200,1800,'X100VI','2024'],D13:[1200,1800,'X100VI','2024'],E0:[1800,1199,'X100VI','2024'],E6:[1200,1800,'X100VI','2024'],E10:[1200,1800,'X100VI','2024'],E13:[1200,1800,'X100VI','2024'],F2:[1200,1800,'X100VI','2024'],F3:[1200,1800,'X100VI','2024'],F4:[1200,1800,'X100VI','2024'],F7:[1350,1800,'iPhone','2024'],F8:[1350,1800,'iPhone','2024'],F10:[1012,1800,'','2024'],F11:[1012,1800,'','2024'],F13:[1350,1800,'iPhone','2024'],G5:[1800,1200,'X100VI','2024'],G6:[1800,1200,'X100VI','2024'],G7:[1800,1200,'X100VI','2024'],G10:[1199,1800,'X100VI','2025'],H0:[1200,1800,'X100VI','2025'],H2:[1200,1800,'X100VI','2025'],H3:[1200,1800,'X100VI','2025'],H4:[1800,1200,'X100VI','2025'],H5:[1800,1200,'X100VI','2025'],H6:[1200,1800,'X100VI','2025'],H7:[1800,1200,'X100VI','2025'],H9:[1200,1800,'X100VI','2025'],H10:[1800,1200,'X100VI','2025'],I2:[1200,1800,'X100VI','2025'],I6:[1800,1200,'X100VI','2025'],I8:[1800,1200,'X100VI','2025'],I9:[1200,1800,'X100VI','2025'],I10:[1800,1200,'X100VI','2025'],I12:[1800,1200,'X100VI','2025'],I13:[1800,1013,'X100VI','2025'],J0:[1800,1351,'Hasselblad X2D','2025'],J1:[1800,1351,'Hasselblad X2D','2026'],J2:[1350,1800,'','2026'],J3:[1350,1800,'','2026'],J4:[1800,1350,'','2026'],J5:[1800,900,'','2026'],J6:[1800,1350,'','2026'],J7:[1350,1800,'','2026'],J9:[1800,1200,'Ricoh GR IIIx','2025']};
+const ORDER="J1,B5,J2,C3,H2,D13,H10,A1,C5,B7,J6,H9,F3,C7,I12,B8,H7,A2,C11,E0,J0,I9,C2,F2,A4,H3,I13,C4,E13,I6,D10,B1,H0,J7,D0,G7,F4,C6,I8,J3,A7,G10,C1,E10,D9,F13,C10,A3,J9,F7,F11,I10,G5,A8".split(',');
+const $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const PAL={"J1":["warm",["7b120d","c15948","330c0b","b22007","ae402f"]],"B5":["neutral",["a79d96","94604f","c1bcbf","b2adad","c9c5c8"]],"J2":["cool",["6a768d","0f0e0e","8a97ab","2e2a2a","bfb7b5"]],"C3":["neutral",["747473","292c2b","454c4d","585957","a9a19d"]],"H2":["cool",["0e2d2d","588884","283d3a","daded5","4e5248"]],"D13":["cool",["0d1516","050808","6b8a93","324e54","1c1a1b"]],"H10":["warm",["ae7f6f","0d0e0d","382e24","22231f","785b4e"]],"A1":["cool",["09508f","353231","3c4d61","2e5a85","576b80"]],"C5":["warm",["040505","1d1d17","d6d78d","10110f","545142"]],"B7":["neutral",["484147","212e3b","8c8c9a","525663","6c6167"]],"J6":["neutral",["303239","7b8390","43454d","555961","aab6c7"]],"H9":["warm",["141613","5f5046","403d35","8a7366","d5b8ab"]],"F3":["warm",["230504","0c0303","613631","8a6b62","b09f90"]],"C7":["neutral",["050606","141819","0d0f10","4f5451","f5fcf9"]],"I12":["neutral",["1c211a","5c4d43","d9d1da","343d38","e8e3e9"]],"B8":["cool",["36374a","6e9fbe","4b6a8b","b4c0c0","73758a"]],"H7":["warm",["1f1f1b","9c8f91","d8b3a1","786257","7a2d1e"]],"A2":["neutral",["606c75","9a8d8a","475864","c3b1a3","78797c"]],"C11":["cool",["030203","5c576d","4b90eb","2b2734","090e1a"]],"E0":["cool",["4c6e72","1d2e2c","33403a","6a4a3b","a09f9c"]],"J0":["cool",["1f3544","0e181e","354856","758089","4f5d69"]],"I9":["warm",["b9bfca","753829","d0cfd6","5e8fa9","c59684"]],"C2":["warm",["12120a","946b60","68463b","40241a","271a12"]],"F2":["warm",["1a1711","543518","9c6430","a88159","6b583d"]],"A4":["neutral",["829fb2","27201e","9cabb4","4a4f51","abbac2"]],"H3":["cool",["01349f","011b6e","01093c","0249b4","01238a"]],"I13":["cool",["10100e","b0c2d1","c5d1e0","353129","dee3ed"]],"C4":["neutral",["121e23","282323","362a2a","472c2a","6b3f3a"]],"E13":["warm",["1e161d","b58a95","977284","7d4f5a","5f3142"]],"I6":["warm",["191f17","796b48","6c4c2c","53331d","c9b18e"]],"D10":["warm",["12151a","49312d","c28352","7e371d","8a583c"]],"B1":["neutral",["595758","1d1c1d","4a4342","c0c0c4","8d8a8f"]],"H0":["cool",["455263","282421","162127","6b6e80","9e949f"]],"J7":["neutral",["3e3e43","919daf","59595e","aebccf","6c727c"]],"D0":["warm",["b1a5c8","55393c","a4644c","755f65","9a8eab"]],"G7":["cool",["456d76","2f3b3b","5f94a5","7295a1","468ea4"]],"F4":["cool",["070816","01233f","071022","213c52","7c8892"]],"C6":["warm",["6e635c","412e25","ada5a0","818385","c9beb6"]],"I8":["neutral",["6a6a6a","4a4a4a","8c8c8c","cccccc","7b7b7b"]],"J3":["neutral",["607694","334156","8293aa","bac0c9","d6d9dc"]],"A7":["neutral",["202123","96b1c4","efeeec","373438","dcdee0"]],"G10":["neutral",["1b2227","62687b","2e2d29","a497aa","403629"]],"C1":["warm",["0c0604","593522","fbfdfd","6c625d","d8e0e6"]],"E10":["warm",["9e6253","341e22","fbdec4","8195b5","c89081"]],"D9":["neutral",["abaeb1","211d1c","383d3b","7e8b8d","5a5757"]],"F13":["warm",["080808","705c49","131211","493934","271b27"]],"C10":["neutral",["2a393c","375053","697a7d","4e5a5c","9aa0a1"]],"A3":["neutral",["252b30","463b36","485760","7f7f81","6e635e"]],"J9":["cool",["070705","d3dfe9","3c3a33","f7f9fb","9aa9b6"]],"F7":["warm",["032d4b","44261c","e9c25b","8c7859","cea554"]],"F11":["neutral",["1b2124","717a73","898e8c","5d655f","3c403f"]],"I10":["neutral",["1a191c","7a6a5e","4d413a","303136","ac9686"]],"G5":["neutral",["050e15","7e9cb3","3d4c4b","667f8f","1e3139"]],"A8":["neutral",["22272a","6d777f","4c545c","a9acac","38464f"]]};
+/* the chosen photographs, in the order they sit on the wall */
+const PICK="J1,F3,H10,J2,I6,H2,A1,D13,E0,C11,J0,E13,C5,D10,I12,H0,H7,F4,G7,J3,C4,F7,D0,B5".split(',');
+const camYear=m=>[m[2],m[3]].filter(Boolean).join(', ');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const root=document.documentElement;
+const G=window.gsap,ST=window.ScrollTrigger;
+if(G&&ST)G.registerPlugin(ST);
+let lenis=null;
+
+/* every post, then the photographs in their current order: the viewer walks this list */
+const ALL=[];const first=[];
+SETS.forEach(([name,ids,,zh,lang],si)=>{first[si]=ALL.length;ids.forEach((id,i)=>ALL.push({src:`img/work/${id}.jpg`,cap:`${lang==='zh'?zh:name} · ${i+1} / ${ids.length}`}))});
+const W0=ALL.length;
+$('#nW').textContent=W0;$('#nP').textContent=PICK.length;
+const EN=SETS.map((s,i)=>i).filter(i=>SETS[i][4]==='en'),ZH=SETS.map((s,i)=>i).filter(i=>SETS[i][4]==='zh'&&!SETS[i][5]),BM=SETS.findIndex(s=>s[5]);
+const posts=a=>a.reduce((n,i)=>n+SETS[i][1].length,0);
+$('#enP').textContent=`${EN.length} series, ${posts(EN)} posts, made in Canva for Intellect IP Group in 2025. Swipe or drag sideways; use the arrows on a post to turn its pages.`;
+$('#zhP').textContent=`${ZH.length} more series, ${posts(ZH)} posts, written and laid out in Chinese for the same accounts. Use the arrows on a poster to turn its pages.`;
+$('#phP').textContent=`${PICK.length} frames chosen from 2023–2026, edited in Adobe Lightroom.`;
+
+/* ---------- Big Mac: the cover large, the inner pages as small cards ---------- */
+const [,bmIds,,bmZh,,bmF]=SETS[BM],bmN=bmIds.length;
+$('#bmT').innerHTML=bmF.t;$('#bmD').textContent=bmF.d;
+{const po=$('#poster');po.dataset.i=first[BM];po.setAttribute('aria-label',`${bmZh}, 1 / ${bmN}`);
+ po.innerHTML=`<img src="img/work/${bmIds[0]}.jpg" srcset="img/work/m/${bmIds[0]}.jpg 560w, img/work/${bmIds[0]}.jpg 1080w" sizes="(min-width:768px) 42vw, 90vw" alt="" draggable="false">`;
+ $('#pages').innerHTML=bmIds.slice(1).map((id,i)=>`<button type="button" data-i="${first[BM]+i+1}" aria-label="${esc(bmZh)}, ${i+2} / ${bmN}"><img src="img/work/m/${id}.jpg" alt="" draggable="false"></button>`).join('');
+ $('#pagesL').textContent=`Cover and ${bmN-1} inner pages. Click any to read.`;}
+
+/* ---------- series cards: the poster, click to open every page ---------- */
+const arr=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const flipCard=si=>{const [name,ids,,zh,lang]=SETS[si],n=ids.length,t=lang==='zh'?zh:name,sizes=lang==='zh'?'(min-width:768px) 28vw, 45vw':'(min-width:768px) 68vh, 80vw';
+  return `<figure class="card ec" style="--ar:${lang==='zh'?'3/4':'1/1'}"><div class="cv"><div class="slides">${ids.map((id,i)=>`<img src="img/work/m/${id}.jpg" srcset="img/work/m/${id}.jpg 560w, img/work/${id}.jpg 1080w" sizes="${sizes}" alt="${esc(t)}, page ${i+1} of ${n}" draggable="false"${i>1?' loading="lazy"':''}>`).join('')}</div>${n>1?`<button type="button" class="nv prev" aria-label="Previous page" disabled>${arr('M15 5 8 12l7 7')}</button><button type="button" class="nv next" aria-label="Next page">${arr('M9 5l7 7-7 7')}</button>`:''}</div><figcaption><b>${esc(t)}</b><span class="n" aria-live="polite">1 / ${n}</span></figcaption></figure>`};
+const hs=$('#hs');hs.innerHTML=EN.map(flipCard).join('');
+$$('#cols .col').forEach((col,j)=>col.insertAdjacentHTML('beforeend',ZH.filter((_,k)=>k%3===j).map(flipCard).join('')));
+/* every page of a post loads as soon as the post comes near the screen, so turning a page never waits */
+const loadAll=c=>$$('.slides img',c).forEach(im=>{if(im.loading!=='eager')im.loading='eager'});
+const preload=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadAll(e.target);preload.unobserve(e.target)}}),{rootMargin:'400px'});
+$$('.ec').forEach(c=>{const sl=$('.slides',c),imgs=$$('img',sl),n=imgs.length,cnt=$('.n',c),P=$('.prev',c),N=$('.next',c);let at=0;if(!P)return;
+  const go=async i=>{const t=Math.max(0,Math.min(n-1,i));if(t===at)return;at=t;
+    cnt.textContent=`${t+1} / ${n}`;P.disabled=t===0;N.disabled=t===n-1;
+    if(document.activeElement&&document.activeElement.disabled)(t===0?N:P).focus();
+    const im=imgs[t];im.loading='eager';
+    if(!im.complete||!im.naturalWidth){try{await Promise.race([im.decode(),new Promise(r=>setTimeout(r,450))])}catch(e){}}
+    if(at===t)sl.style.transform=`translate3d(${-t*100}%,0,0)`};
+  P.addEventListener('click',()=>go(at-1));N.addEventListener('click',()=>go(at+1));
+  preload.observe(c);c.addEventListener('pointerenter',()=>loadAll(c),{once:true});});
+/* the English track: native sideways scroll, plus mouse drag */
+{const bar=$('#enBar');
+ const upd=()=>{const max=hs.scrollWidth-hs.clientWidth,f=Math.min(1,hs.clientWidth/hs.scrollWidth),p=max>0?hs.scrollLeft/max:0;
+   bar.style.width=f*100+'%';bar.style.transform=`translateX(${p*(1-f)/f*100}%)`};
+ hs.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ let x0=null,s0=0,moved=false;
+ hs.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;x0=e.clientX;s0=hs.scrollLeft;moved=false});
+ addEventListener('pointermove',e=>{if(x0==null)return;const d=e.clientX-x0;if(!moved&&Math.abs(d)>6){moved=true;hs.classList.add('drag')}if(moved)hs.scrollLeft=s0-d});
+ addEventListener('pointerup',()=>{if(x0==null)return;x0=null;if(moved){hs.classList.remove('drag');setTimeout(()=>{moved=false},0)}});
+ hs.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);}
+
+/* ---------- photographs: a loose wall, sortable ---------- */
+const wall=$('#wall');
+const tiles=new Map(PICK.map(id=>{
+  const m=M[id],f=document.createElement('figure');f.className='ph';f.dataset.ar=(m[0]/m[1]).toFixed(4);f.dataset.id=id;
+  f.innerHTML=`<button type="button" aria-label="Open photograph, ${esc(camYear(m))}"><img src="img/g/${id}_m.jpg" alt="Photograph, ${esc(camYear(m))}" loading="lazy" draggable="false"></button><figcaption><span>${esc(camYear(m))}</span><span class="sw">${PAL[id][1].map(c=>`<button type="button" data-c="#${c}" style="background:#${c}" aria-label="Copy colour #${c}" title="#${c}"></button>`).join('')}</span></figcaption>`;
+  return [id,f];
+}));
+/* rows fitted edge to edge: each row is scaled so its frames fill the width exactly, no frame is cropped */
+let lastW=0;
+function justify(force){
+  const W=wall.clientWidth;if(!W||(!force&&W===lastW))return;lastW=W;
+  const g=parseFloat(getComputedStyle(wall).columnGap)||0,target=innerWidth<600?190:innerWidth<1100?320:Math.min(540,Math.max(340,innerHeight*.5));
+  const rows=[];let row=[],sum=0;
+  [...wall.children].forEach(t=>{row.push(t);sum+=+t.dataset.ar;if((W-g*(row.length-1))/sum<=target){rows.push(row);row=[];sum=0}});
+  if(row.length){if(rows.length&&(W-g*(row.length-1))/sum>target*1.4)rows[rows.length-1].push(...row);else rows.push(row)}
+  rows.forEach(r=>{const sm=r.reduce((a,t)=>a+ +t.dataset.ar,0),h=(W-g*(r.length-1))/sm;
+    r.forEach(t=>{t.style.width=Math.floor(h*t.dataset.ar*100)/100+'px';t.style.height=Math.floor(h*100)/100+'px'})});
+}
+new ResizeObserver(()=>justify()).observe(wall);
+/* the wall in the chosen order; the viewer walks the photographs after the posts */
+wall.replaceChildren(...PICK.map(id=>tiles.get(id)));justify(true);
+PICK.forEach(id=>{$('button',tiles.get(id)).dataset.i=ALL.length;ALL.push({src:`img/g/${id}.jpg`,cap:camYear(M[id]),pal:PAL[id][1]})});
+
+/* ---------- rooms: the wall colour follows the section under the middle of the screen ---------- */
+{const rooms=$$('[data-room]');let rq=0;
+ const room=()=>{rq=0;const c=innerHeight/2;for(const r of rooms){const b=r.getBoundingClientRect();if(b.top<=c&&b.bottom>=c){if(root.dataset.room!==r.dataset.room)root.dataset.room=r.dataset.room;break}}};
+ addEventListener('scroll',()=>{rq||(rq=requestAnimationFrame(room))},{passive:true});addEventListener('resize',room);room();}
+
+/* ---------- motion ---------- */
+function split(el){
+  const zh=false;
+  const walk=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType!==3){walk(c);return}
+    const f=document.createDocumentFragment();
+    (c.textContent.match(zh?/[“"]?[A-Za-z0-9.'’]+(?: [A-Za-z0-9.'’]+)*[”"]?|\s+|./gu:/\S+|\s+/g)||[]).forEach(t=>{
+      if(/^\s+$/.test(t)){f.append(t);return}
+      const w=document.createElement('span'),i=document.createElement('span');w.className='w';i.textContent=t;w.append(i);f.append(w);
+    });
+    c.replaceWith(f);
+  });
+  walk(el);return $$('.w>span',el);
+}
+if(G&&ST&&!reduce){
+  const words=new Map($$('.sp').map(h=>[h,split(h)]));
+  /* hero on arrival */
+  G.from(words.get($('#h1')),{yPercent:115,duration:1.3,ease:'expo.out',stagger:.06,delay:.1});
+  G.from('.hero-f',{opacity:0,y:20,duration:1,ease:'expo.out',delay:.7});
+  /* every other heading rises when its room arrives */
+  words.forEach((w,h)=>{if(h.id!=='h1')G.from(w,{yPercent:115,duration:1.1,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:h,start:'top 82%'}})});
+  /* Big Mac: the poster rises once into place, the pages follow */
+  G.from('#poster',{y:70,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.bm',start:'top 70%',once:true}});
+  G.from('.pages button,.pages-l',{y:30,opacity:0,duration:1,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:'.pages',start:'top 92%',once:true}});
+  /* photographs: each frame opens like a blind */
+  $$('.ph').forEach(p=>G.from(p,{clipPath:'inset(100% 0% 0% 0%)',duration:1.3,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 92%',once:true}}));
+  G.matchMedia().add('(min-width:768px)',()=>{
+    root.classList.add('fx');
+    return ()=>{root.classList.remove('fx')};
+  });
+}
+/* in-page links glide with the smooth scroll */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+/* colour copy */
+const toast=$('#toast');let tt;
+function copy(c){navigator.clipboard?.writeText(c).catch(()=>{});toast.textContent='Copied '+c.toUpperCase();toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1400)}
+
+/* ---------- viewer: opens from the thumbnail, closes back into it ---------- */
+const lb=$('#lb'),img=$('#lbImg'),lbSw=$('#lbSw');let cur=0,last=null,busy=false;
+function show(i){
+  cur=(i+ALL.length)%ALL.length;const it=ALL[cur];
+  img.src=it.src;img.alt=it.cap||'Photograph';$('#lbCap').textContent=it.cap;$('#lbN').textContent=`${cur+1} / ${ALL.length}`;
+  lbSw.innerHTML=(it.pal||[]).map(c=>`<button type="button" data-c="#${c}" style="background:#${c}" aria-label="Copy colour #${c}" title="#${c}"></button>`).join('');
+  [cur+1,cur-1].forEach(n=>{new Image().src=ALL[(n+ALL.length)%ALL.length].src});
+}
+const thumbOf=i=>{const el=document.querySelector(`[data-i="${i}"]`);return el&&$('img',el)};
+function fitRect(ar){const r=img.getBoundingClientRect();let w=r.width,h=w/ar;if(h>r.height){h=r.height;w=h*ar}return {left:r.left+(r.width-w)/2,top:r.top+(r.height-h)/2,width:w,height:h}}
+function fly(src,from,to,done,pos){
+  const f=new Image();f.src=src;f.className='fly';f.alt='';if(pos)f.style.objectPosition=pos;
+  const set=r=>Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  set(from);document.body.append(f);
+  f.animate([{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'},{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'}],{duration:480,easing:'cubic-bezier(.2,.75,.15,1)'}).onfinish=end;
+  let ok=false;function end(){if(ok)return;ok=true;f.remove();done&&done()}setTimeout(end,700);
+}
+function open(i){
+  if(busy)return;last=document.activeElement;
+  const th=thumbOf(i);lb.hidden=false;document.body.style.overflow='hidden';lenis&&lenis.stop();show(i);
+  requestAnimationFrame(()=>lb.classList.add('on'));
+  if(th&&!reduce&&th.naturalWidth){
+    busy=true;img.style.opacity=0;
+    fly(th.currentSrc||th.src,th.getBoundingClientRect(),fitRect(th.naturalWidth/th.naturalHeight),()=>{img.style.opacity='';busy=false},getComputedStyle(th).objectPosition);
+  }
+  $('#lbX').focus();
+}
+function close(){
+  if(busy||lb.hidden)return;
+  /* a later page of a series flies home to its poster */
+  const el=document.querySelector(`[data-i="${cur}"]`)||(cur<W0?$$('.cv').filter(b=>+b.dataset.i<=cur).sort((a,b)=>b.dataset.i-a.dataset.i)[0]:null);
+  const th=el&&$('img',el),r=th&&th.getBoundingClientRect();
+  const visible=r&&r.bottom>0&&r.top<innerHeight&&r.width>0;
+  const finish=()=>{lb.hidden=true;lenis&&lenis.start();img.style.opacity='';document.body.style.overflow='';busy=false;last&&last.focus({preventScroll:true})};
+  lb.classList.remove('on');
+  if(visible&&!reduce&&img.naturalWidth){busy=true;const from=fitRect(img.naturalWidth/img.naturalHeight);img.style.opacity=0;fly(img.currentSrc||img.src,from,r,finish,getComputedStyle(th).objectPosition)}
+  else setTimeout(finish,200);
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]');if(c){e.preventDefault();e.stopPropagation();copy(c.dataset.c);return}
+  const t=e.target.closest('[data-i]');if(!t)return;e.preventDefault();open(+t.dataset.i);
+});
+$('#lbX').addEventListener('click',close);
+let swiped=false;
+$('#lbP').addEventListener('click',()=>{if(swiped){swiped=false;return}show(cur-1)});
+$('#lbNx').addEventListener('click',()=>{if(swiped){swiped=false;return}show(cur+1)});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=null;const st=$('#lbStage');
+st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sx=e.clientX});
+st.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){swiped=true;show(cur+(dx<0?1:-1))}});
+}
+</script>
+</body>
+</html>
