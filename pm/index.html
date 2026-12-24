@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Wei | Products I have built</title>
+<meta name="description" content="Daniel Wei builds consumer products with AI: Spesh, a meal planner, and Smalltable, small meetups in Sydney.">
+<meta property="og:title" content="Daniel Wei | Products I have built">
+<meta property="og:description" content="I asked an AI to plan five dinners. Its total was $25 wrong.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d9261c'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'>DW</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..850&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* One idea: the wrong grocery bill opens the page, and each project then keeps the look of its own product. */
+:root{--ink:#17181c;--mute:#5a5e68;--line:#d9dce2;--red:#d2261b;--blue:#0a63c4;--pad:clamp(20px,5.5vw,88px);
+  --sans:"Archivo",-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:#fff;font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-weight:780;font-size:clamp(40px,6.1vw,92px);line-height:1;letter-spacing:-.035em}
+h2{font-weight:780;font-size:clamp(44px,7.4vw,112px);line-height:.95;letter-spacing:-.04em}
+h3{font-weight:700;font-size:clamp(22px,2.2vw,29px);line-height:1.2;margin:clamp(36px,4.4vw,60px) 0 12px}
+p{margin:0 0 1em;max-width:60ch;text-wrap:pretty}
+figure{margin:0}
+figcaption{font-size:15px;line-height:1.5;margin-top:14px;max-width:62ch}
+section,header,footer{padding-inline:var(--pad)}
+.lede{font-size:clamp(20px,2vw,26px);line-height:1.4;max-width:36ch;margin:18px 0 0}
+.go{display:flex;flex-wrap:wrap;gap:6px 26px;margin:22px 0 0;padding:0;list-style:none;font-size:17px;font-weight:600}
+
+header{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;padding-block:26px;font-size:16px}
+header b{margin-right:auto;font-size:18px;font-weight:700}
+
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,400px);gap:clamp(36px,6vw,104px);align-items:center;padding-block:clamp(28px,5vw,72px) clamp(64px,9vw,136px)}
+.top .say{margin-top:clamp(24px,3vw,40px)}
+.bill{background:#fff;font:400 14px/1.75 var(--mono);padding:30px 26px 40px;filter:drop-shadow(0 1px 1px rgb(20 20 30/.16)) drop-shadow(0 18px 34px rgb(20 20 30/.16));transform:rotate(1.6deg)}
+.bill{--z:9px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.paper{filter:drop-shadow(0 1px 1px rgb(20 20 30/.2)) drop-shadow(0 16px 30px rgb(20 20 30/.16))}
+.paper .bill{filter:none;background:#fbfbfa}
+.bill p{margin:0 0 14px;max-width:none}
+.bill table{width:100%;border-collapse:collapse}
+.bill caption{text-align:left;padding-bottom:12px}
+.bill th{font-weight:400;text-align:left;padding:0}
+.bill td{text-align:right;padding:0 0 0 12px;font-variant-numeric:tabular-nums}
+.bill tfoot tr:first-child>*{border-top:1px dashed #9a9da5;padding-top:10px}
+.bill tbody tr:last-child>*{padding-bottom:10px}
+.bill tfoot{font-weight:700;font-size:16px}
+.bill tfoot th{font-weight:700}
+.bill .bad{color:var(--red)}
+.bill small{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+
+.spesh{padding-block:0}
+.band{margin-inline:calc(-1*var(--pad));padding:clamp(48px,6vw,92px) var(--pad);background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:clamp(36px,6vw,96px);align-items:center}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px)}
+.phones img{border-radius:clamp(16px,2vw,26px)}
+.phones figcaption{grid-column:1/-1;margin-top:2px}
+.tale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(40px,7vw,120px);padding-block:clamp(20px,3vw,40px) clamp(72px,9vw,136px)}
+.dots{margin-top:28px}
+.dots dl{display:grid;grid-template-columns:8.2ch minmax(0,1fr);gap:16px 18px;margin:0}
+.dots dt{font-size:16px;line-height:1.3}
+.dots dd{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid #a9adb7}
+.dots i.x{background:var(--red);border-color:var(--red)}
+.dots dd b{font-size:16px;flex-basis:100%;line-height:1.3}
+.dots figcaption{color:var(--mute)}
+
+.table{background:#eef1f6;padding-block:clamp(64px,8vw,120px)}
+.table .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px}
+.table h2,.table .go{color:var(--blue)}
+.wide{margin:clamp(32px,4vw,56px) 0 0}
+.wide img{border-radius:18px;background:#f4f5f8}
+.table figcaption{color:var(--mute)}
+.pair{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(36px,7vw,120px);margin-top:clamp(20px,3vw,40px);align-items:start}
+.pair figure{margin-top:clamp(36px,4.4vw,60px)}
+.pair img{border-radius:20px;border:1px solid var(--line)}
+
+.term{background:#0a0e13;color:#e9e6df;padding-block:clamp(64px,8vw,112px)}
+.term h2{color:#f3a21b;font-size:clamp(34px,4.6vw,66px)}
+.term .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.term p{margin-top:18px}
+.term img{border:1px solid #3a3120}
+
+.me{padding-block:clamp(64px,8vw,120px)}
+.me .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(40px,7vw,120px)}
+.me .txt h3{margin-top:0}.me .txt>div{margin-top:clamp(28px,3.4vw,48px)}
+.posts{display:grid;grid-template-columns:3fr 3fr 4fr;gap:14px;margin-top:24px;align-items:start}
+.shots{display:grid;grid-template-columns:1.5fr 1.5fr .667fr;gap:14px;margin-top:clamp(44px,5vw,72px)}
+footer{padding-block:28px 56px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 28px}
+
+@media(max-width:1000px){.top,.band,.term .in{grid-template-columns:minmax(0,1fr)}.paper{max-width:430px}.phones{max-width:620px}}
+@media(max-width:760px){body{font-size:17px}.tale,.pair,.me .txt{grid-template-columns:minmax(0,1fr)}
+  .crop{overflow:hidden;border-radius:18px}.crop img{width:210%;max-width:none}
+  .term .crop{border-radius:0}
+  .shots{grid-template-columns:1fr 1fr}.shots img:last-child{display:none}.dots i{width:13px;height:13px}header b{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><b>Daniel Wei</b><a href="#spesh">Spesh</a><a href="#smalltable">Smalltable</a><a href="#terminal">Analyst Terminal</a><a href="#about">About me</a><a href="https://github.com/dw23q1">GitHub</a></header>
+<main>
+<section class="top">
+  <div>
+    <h1>I asked an AI to plan five dinners. Its total was $25 wrong.</h1>
+    <div class="say">
+      <p>This was a test for Spesh, the meal planner I’m building. The menu looked fine. Then I added up the packs you would have to buy.</p>
+      <p>I’m Daniel. I study Finance and Political Economy at the University of Sydney, and I build consumer products with Claude Code and Codex.</p>
+    </div>
+  </div>
+  <div class="paper"><div class="bill">
+    <table>
+      <caption>“Spicy is totally fine. Just skip the pork. 5 nights, 2 people”</caption>
+      <tbody>
+        <tr><th scope="row">2 Beef strips 500g</th><td>18.00</td></tr>
+        <tr><th scope="row">1 Chicken thigh 1kg</th><td>13.00</td></tr>
+        <tr><th scope="row">1 Jasmine rice 2kg</th><td>7.00</td></tr>
+        <tr><th scope="row">1 Beef mince 500g</th><td>6.50</td></tr>
+        <tr><th scope="row">1 Greek yoghurt 1kg</th><td>4.50</td></tr>
+        <tr><th scope="row">1 Sweet potato 1kg</th><td>3.90</td></tr>
+        <tr><th scope="row">2 Broccoli 350g</th><td>3.80</td></tr>
+        <tr><th scope="row">1 Firm tofu 500g</th><td>3.20</td></tr>
+        <tr><th scope="row">1 Red capsicum</th><td>1.50</td></tr>
+        <tr><th scope="row">1 Diced tomatoes</th><td>0.95</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Real total</th><td>62.35</td></tr><tr class="bad"><th scope="row">The AI said</th><td>87.35</td></tr></tfoot>
+    </table>
+    <small>Sample prices, not live ones.</small>
+  </div></div>
+</section>
+
+<section class="spesh" id="spesh">
+  <div class="band">
+    <div>
+      <h2>Spesh</h2>
+      <p class="lede">Turns supermarket specials into a week of dinners and one shopping list.</p>
+      <ul class="go"><li><a href="https://dw23q1.github.io/spesh/?lang=en">Try it</a></li><li><a href="https://github.com/dw23q1/spesh">Code</a></li><li><a href="https://github.com/dw23q1/spesh/tree/main/docs/analysis">Test data and SQL</a></li></ul>
+    </div>
+    <figure class="phones">
+      <img src="img/spesh-form.jpg" width="780" height="1560" alt="Spesh weekly planner. A typed request for two people, five dinners and $80 has filled in the form below it.">
+      <img src="img/spesh-plan.jpg" width="780" height="1560" alt="Five dinners for two people from Spesh, $71.15 in total.">
+      <figcaption>The test version, which can read a sentence. The grey note says what it understood and what it can’t do yet.</figcaption>
+    </figure>
+  </div>
+  <div class="tale">
+    <div>
+      <h3>The longer the menu, the worse the maths</h3>
+      <p>I tested two designs on the same requests. In the first, the model did everything: it read the request, picked the dishes and gave a total. Both designs produced a menu for 40 requests in the first round. The model’s total was wrong on 20 of them.</p>
+      <figure class="dots">
+        <dl>
+          <dt>1–2 dishes</dt><dd><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>3 of 17 wrong</b></dd>
+          <dt>3 dishes</dt><dd><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>12 of 23 wrong</b></dd>
+          <dt>4 or more</dt><dd><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><b>15 of 19 wrong</b></dd>
+        </dl>
+        <figcaption>Every menu the model planned alone, across both test rounds. Red means the total was wrong. The requests were made up for testing, and the model was a small one running on my laptop.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <h3>So I gave the model less to do</h3>
+      <p>In the second design, the model only turns your sentence into a form, and you check the form. Code picks the dishes, adds up whole packs, then checks the sum again. On those same 40 requests, it got every total right.</p>
+      <h3>Why the public version has no text box</h3>
+      <p>I typed “no seafood except prawns” in Chinese, and it left out the prawns. My tests had missed that, so I added 144 more sentences like it and changed the way the model answers. In the last 92 test requests, it still misread a food restriction twice.</p>
+      <p>Someone could be allergic. My limit was zero, so the public version only has the form.</p>
+    </div>
+    <div>
+      <h3>What I want to A/B test next</h3>
+      <p>Form only, against sentence plus form. I would measure how many people who open the planner save a list, and stop early if more food restrictions go wrong. I haven’t run this yet because it needs real traffic.</p>
+    </div>
+  </div>
+</section>
+
+<section class="table" id="smalltable">
+  <div class="hd">
+    <div><h2>Smalltable</h2><p class="lede">Small plans with new people in Sydney: noodles, badminton, a coastal walk.</p></div>
+    <ul class="go"><li><a href="https://fanju-maker.vercel.app/meetups?lang=en">Open the site</a></li><li><a href="https://github.com/dw23q1/fanju-maker">Code</a></li></ul>
+  </div>
+  <figure class="wide"><div class="crop"><img src="img/st-cards.jpg" width="1523" height="1154" alt="Seven example plans on Smalltable, including noodles in Chinatown, board games and an art gallery visit. Each card is labelled Example."></div>
+    <figcaption>The example plans on the home page. I made up the people and the plans, and the site says so. They stay out of the usage data.</figcaption></figure>
+  <div class="pair">
+    <figure><img src="img/st-again.jpg" width="780" height="950" alt="Smalltable asks who you would like to see again. Each person has three choices: Again, Either way and Not again."><figcaption>After a plan, with demo names.</figcaption></figure>
+    <div>
+      <h3>Ten people tried it, and it brought in nobody new</h3>
+      <p>The first version only helped friends plan dinner with each other. I rebuilt it for people who have just arrived and want to meet someone outside their circle.</p>
+      <h3>You can say no without anyone knowing</h3>
+      <p>After a plan, you choose Again, Either way or Not again for each person. You become friends only if you both choose Again. If you choose Not again, you won’t be put in the same group later.</p>
+      <h3>I count pairs who want to meet again</h3>
+      <p>The admin page follows new users through five steps, from signing up to a mutual Again. There is <a href="https://github.com/dw23q1/fanju-maker/tree/main/docs/sql">a SQL version</a> of the same funnel, used to check the numbers. I left out AI matching, because with this few plans you can just read the list.</p>
+      <h3>What I want to A/B test next</h3>
+      <p>Whether the example plans help. Half of new visitors would see them and half wouldn’t, and I would compare how many post or join a plan within a week. The site is live but very new, so I have no usage numbers to show yet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="term" id="terminal">
+  <div class="in">
+    <div>
+      <h2>Analyst Terminal</h2>
+      <p>An earlier project, from March 2026. It puts the S&amp;P 500, gold, copper and oil next to a stock watchlist, marks support and resistance, and scores the headlines.</p>
+      <p>It works without an API key. If you add one, a model scores the headlines. I haven’t tested whether the scores predict anything, so they are a reading aid and not a trading signal.</p>
+      <ul class="go"><li><a href="https://github.com/dw23q1/Analyst-Terminal">Code and setup</a></li></ul>
+    </div>
+    <div class="crop"><img src="img/terminal.jpg" width="1600" height="526" alt="Analyst Terminal: a board of index and commodity prices beside a watchlist of five US stocks."></div>
+  </div>
+</section>
+
+<section class="me" id="about">
+  <h2>About me</h2>
+  <div class="txt">
+    <div>
+      <h3>I used to explain trademark fights</h3>
+      <p>At Intellect IP Group I made 70 posts and 11 short videos in English and Chinese. I used fake Labubus, the Big Mac and Disney’s case against Midjourney to explain intellectual property.</p>
+      <div class="posts"><img src="img/post-lb1.jpg" width="560" height="747" alt="Chinese post asking which Labubu is real."><img src="img/post-bm1.jpg" width="560" height="747" alt="Chinese post about McDonald’s and the Big Mac trademark."><img src="img/post-mj1.jpg" width="560" height="560" alt="English post about Disney and Universal suing Midjourney."></div>
+    </div>
+    <div>
+      <h3>Now I work on AI agents</h3>
+      <p>At 8bytes, I work remotely with a product manager and an engineer on data sources, cleaning rules and cost limits for a trading agent. Before that, at Plug and Play in Shanghai, I built an AI workflow that pulls company facts out of reports and interviews.</p>
+      <p>My Codex account shows about 5.7 billion tokens used so far. The code for all three projects is on <a href="https://github.com/dw23q1">GitHub</a>.</p>
+      <p>I also take photographs. There are more of them, with my design work, <a href="../">over here</a>.</p>
+    </div>
+  </div>
+  <div class="shots"><img src="img/ph-bike.jpg" width="1100" height="733" alt="A bicycle against a long pale wall with one red stripe."><img src="img/ph-cable.jpg" width="1100" height="733" alt="A red cable car above a colourful amusement park."><img src="img/ph-stairs.jpg" width="1100" height="1650" alt="Light falling across a dark staircase."></div>
+</section>
+</main>
+<footer><a href="https://www.linkedin.com/in/daniel-wei-869003303/">Message me on LinkedIn</a><a href="https://github.com/dw23q1">GitHub</a></footer>
+</body>
+</html>
