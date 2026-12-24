@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..850&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Three equal panels open the page. Below them everything is white and sits on the same two columns. */
-:root{--ink:#17181c;--mute:#5a5e68;--line:#dfe2e7;--red:#d2261b;--blue:#0a63c4;--night:#10151c;--pad:max(clamp(20px,4.6vw,72px),calc((100vw - 1320px)/2));--gap:clamp(64px,8vw,120px);
+/* Three equal panels open the page. Each product then keeps its panel colour as a full band; everything about Daniel is white. */
+:root{--ink:#17181c;--mute:#5a5e68;--line:#dfe2e7;--red:#d2261b;--blue:#0a63c4;--night:#0c1016;--sky:#dfeafb;--pad:max(clamp(20px,4.6vw,72px),calc((100vw - 1320px)/2));--gap:clamp(64px,8vw,120px);
   --sans:"Archivo",-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -27,35 +27,39 @@ h2{font-weight:750;font-size:clamp(32px,3.5vw,50px);line-height:1.05;letter-spac
 h3{font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.01em}
 p{margin:0;max-width:60ch;text-wrap:pretty}
 header,section,footer{padding-inline:var(--pad)}
-section{padding-block:var(--gap) 0}
+.red h2,.sky h2,.night h2{font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.04em}
+section{padding-block:var(--gap)}
 header{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:baseline;padding-block:22px;font-size:16px}
 header b{margin-right:auto;font-size:18px}
 header a{text-decoration:none}header a:hover{text-decoration:underline}
 
-.top{padding-top:clamp(18px,2.4vw,34px)}
+.top{padding-block:clamp(18px,2.4vw,34px) 0}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,20px);margin-top:clamp(24px,2.8vw,40px)}
 .trio a{height:clamp(400px,calc(100svh - 330px),560px);display:flex;flex-direction:column;overflow:hidden;border-radius:20px;color:#fff;text-decoration:none;padding:24px 26px 0}
-.trio .r{background:#ffc83d;color:var(--ink)}.trio .b{background:var(--blue)}.trio .n{background:var(--night)}
-.trio strong{font-size:clamp(22px,1.9vw,27px);line-height:1.2;letter-spacing:-.02em}
+.red,.trio .r{background:var(--red);color:#fff}.sky,.trio .b{background:var(--sky);color:var(--ink)}.night,.trio .n{background:var(--night);color:#eef1f5}
+.sky h2,.sky .go,.trio .b strong{color:var(--blue)}
+.red .tip,.night .tip,.night .story small{color:inherit}.night .tip,.night .story small{opacity:.72}
+.red :focus-visible,.night :focus-visible{outline-color:#fff}
+.trio strong{font-size:clamp(26px,2.7vw,40px);line-height:1.08;letter-spacing:-.03em}
 .trio p{margin-top:4px;font-size:17px;line-height:1.4;min-height:2.8em}
 .trio .scr{flex:1;margin-top:18px}
 .trio .scr>*{width:min(78%,280px);margin-inline:auto;border-radius:22px 22px 0 0;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
-.trio .scr img{height:100%;object-fit:cover;object-position:top}
+.trio .scr img{border:5px solid #fff;border-bottom:0;height:100%;object-fit:cover;object-position:top}
 .trio a:hover .scr>*{translate:0 -8px}
-.trio .card{height:100%;padding:20px 18px;background:#1b232e}
-.trio .card .tk{flex-wrap:wrap}.trio .card li{grid-template-columns:1fr auto;gap:5px 10px;padding:9px 0}.trio .card i{grid-column:1/-1;grid-row:2}
+.trio .n .scr img{border-color:#2f3844}
 
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(36px,6vw,96px)}
 .why p{font-size:clamp(19px,1.6vw,22px);line-height:1.5;max-width:54ch}.why p+p{margin-top:.9em}
 
-.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 48px;padding-top:clamp(28px,3vw,44px);border-top:1px solid var(--line)}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 48px;}
+.red .hd p,.sky .hd p,.night .hd p{margin-top:14px}
 .hd>div>p{margin-top:8px;font-size:clamp(18px,1.5vw,21px)}
 .go{display:flex;gap:24px;margin:0;padding:0;list-style:none;font-weight:600}
 .phones{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
-.phones img{border-radius:22px;border:1px solid var(--line)}
+.phones img{border-radius:22px;border:5px solid #fff}
 .phones p{margin-top:14px;font-size:17px;font-weight:600;line-height:1.35}
 .tip{font-size:16px;color:var(--mute);margin-top:18px;max-width:none}
-.case{align-items:center;margin-top:clamp(44px,5vw,76px)}
+.case{align-items:center;margin-top:clamp(44px,5vw,76px)}.case:first-child{margin-top:0}
 .paper{max-width:380px;justify-self:center;width:100%}
 .shot img{border-radius:14px;border:1px solid var(--line)}
 .story{margin:0}
@@ -80,7 +84,13 @@ header a{text-decoration:none}header a:hover{text-decoration:underline}
 .bill small{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
 
 
-.card{background:var(--night);color:#e8ebf0;border-radius:16px;padding:clamp(20px,2.4vw,32px);font-size:16px;line-height:1.45}
+.boards{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:flex;gap:clamp(16px,2vw,32px)}
+.boards li{flex:var(--r) 1 0;min-width:0}
+.boards img,.chart{width:100%;height:auto;border:1px solid #2f3844;border-radius:14px}
+.boards p{margin-top:14px;font-size:17px;font-weight:600;line-height:1.35}
+.sub{margin-top:clamp(64px,8vw,112px)}.sub h3{font-size:clamp(28px,2.8vw,40px);line-height:1.1;letter-spacing:-.025em}.sub p{margin-top:8px;font-size:clamp(18px,1.5vw,21px)}
+.card-row{margin-top:clamp(28px,3vw,44px)}
+.card{background:#1b232e;color:#e8ebf0;border-radius:16px;padding:clamp(20px,2.4vw,32px);font-size:16px;line-height:1.45}
 .card .tk{display:flex;align-items:center;gap:6px 12px}
 .card strong{font-size:26px;letter-spacing:-.01em}
 .card .tag{background:#2f74e0;color:#fff;font-size:14px;font-weight:600;border-radius:6px;padding:3px 9px}
@@ -94,8 +104,8 @@ header a{text-decoration:none}header a:hover{text-decoration:underline}
 .card .wrong{border-top:1px solid #2a323d;padding-top:14px;color:#f0c063;max-width:none}
 
 .line{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0}
-.line li{position:relative;display:grid;grid-template-columns:128px minmax(0,5fr) minmax(0,6fr);column-gap:clamp(28px,4vw,64px);padding:0 0 44px 0}
-.line li>div:nth-of-type(1){padding-left:34px}
+.line li{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:clamp(28px,4vw,64px);padding:0 0 44px 0}
+.line li>div{padding-left:34px}
 .line li:last-child{padding-bottom:0}
 .line time{font-size:16px;line-height:26px;color:var(--mute);white-space:nowrap}
 .line li::before{content:"";position:absolute;left:calc(128px + clamp(28px,4vw,64px) - 1px);top:13px;height:100%;width:2px;background:var(--blue)}
@@ -103,11 +113,11 @@ header a{text-decoration:none}header a:hover{text-decoration:underline}
 .line li::after{content:"";position:absolute;left:calc(128px + clamp(28px,4vw,64px) - 7px);top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
 .line li:last-child::after{background:var(--blue)}
 .line .role{font-weight:600;font-size:17px}
-.line p{max-width:50ch}
+.line p{max-width:46em}
 .posts{display:grid;grid-template-columns:3fr 3fr 4fr;gap:10px;align-items:start;margin-top:16px;max-width:440px}
 .posts img{border-radius:6px}
 
-.shots{display:flex;gap:10px}
+.shots{display:flex;gap:10px;padding-block:0}
 .shots img{flex:var(--r) 1 0;width:0;aspect-ratio:var(--r);object-fit:cover}
 footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
 
@@ -116,27 +126,27 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
   .trio{grid-template-columns:minmax(0,1fr)}
   .trio a{height:250px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;padding:22px 20px 0;grid-template-rows:auto 1fr}
   .trio .scr{grid-column:2;grid-row:1/3;margin:0;height:228px}.trio .scr>*{width:100%;max-width:230px;margin-inline:auto 0;border-radius:16px 16px 0 0}
-  .trio .card{padding:14px 13px;font-size:13px}.trio .card .tk{flex-wrap:nowrap}.trio .card li{gap:4px 6px;padding:7px 0}.trio .card strong,.trio .card .sc b{font-size:18px}.trio .card .tag{display:none}
+  .boards{flex-direction:column;gap:28px}.boards li{flex:none}
   .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);padding-bottom:8px}
   .phones li{flex:0 0 min(62vw,250px);scroll-snap-align:start}
 }
 @media(max-width:600px){body{font-size:17px}h1 br{display:none}header b{flex-basis:100%}header{gap:4px 20px}
   .card li{grid-template-columns:1fr auto}.card i{grid-column:1/-1;grid-row:2}.card small{grid-column:1/-1}
-  .line li{grid-template-columns:minmax(0,1fr);padding:0 0 34px 34px}.line li>div:nth-of-type(1){padding-left:0}.line time{text-align:left}
+  .line li{grid-template-columns:minmax(0,1fr);padding:0 0 34px 34px}.line li>div{padding-left:0}.line time{text-align:left}
   .line li::before{left:6px}.line li::after{left:0}
   .shots{flex-wrap:wrap}.shots img{flex-basis:calc(var(--r)*24%)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trio .scr>*{transition:none}}
 </style>
 </head>
 <body>
-<header><b>Daniel Wei</b><a href="#spesh">Spesh</a><a href="#smalltable">Smalltable</a><a href="#terminal">Research Terminal</a><a href="#path">My path</a><a href="https://www.linkedin.com/in/daniel-wei-869003303/" target="_blank" rel="noopener">LinkedIn</a></header>
+<header><b>Daniel Wei</b><a href="#spesh">Spesh</a><a href="#smalltable">Smalltable</a><a href="#terminal">Analyst Terminal</a><a href="#path">My path</a><a href="https://www.linkedin.com/in/daniel-wei-869003303/" target="_blank" rel="noopener">LinkedIn</a></header>
 <main>
 <section class="top">
   <h1>I make apps for everyday problems: <br>what to cook and who to meet.</h1>
   <div class="trio">
     <a class="r" href="#spesh"><strong>Spesh</strong><p>Turns supermarket specials into a week of dinners.</p><div class="scr"><img src="img/sp-home.jpg" width="640" height="1385" alt="Spesh home screen with dishes sorted by savings."></div></a>
     <a class="b" href="#smalltable"><strong>Smalltable</strong><p>Helps people new to Sydney meet over small plans.</p><div class="scr"><img src="img/st-phone.jpg" width="640" height="1385" alt="Smalltable home screen with example plans, such as noodles and a Chinatown walk."></div></a>
-    <a class="n" href="#terminal"><strong>Research Terminal</strong><p>Scores a stock and says what would prove me wrong.</p><div class="scr"><div class="card" aria-hidden="true"><div class="tk"><strong>NVDA</strong><span class="tag">Watchlist</span><span class="sc"><b>72</b>/88</span></div><ul><li><span>Fundamentals</span><i><b style="width:100%"></b></i><em>30/30</em></li><li><span>Analysts and funds</span><i><b style="width:73%"></b></i><em>11/15</em></li><li><span>Momentum</span><i><b style="width:80%"></b></i><em>20/25</em></li><li><span>Catalysts</span><i><b style="width:50%"></b></i><em>4/8</em></li><li><span>Valuation</span><i><b style="width:70%"></b></i><em>7/10</em></li></ul></div></div></a>
+    <a class="n" href="#terminal"><strong>Analyst Terminal</strong><p>Tracks the market and the stocks I follow.</p><div class="scr"><img src="img/at-phone.jpg" width="640" height="1125" alt=""></div></a>
   </div>
 </section>
 
@@ -149,7 +159,7 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
-<section id="spesh">
+<section id="spesh" class="red">
   <div class="hd">
     <div><h2>Spesh</h2><p>Turns supermarket specials into a week of dinners and one shopping list.</p></div>
     <ul class="go"><li><a href="https://dw23q1.github.io/spesh/?lang=en" target="_blank" rel="noopener">Try it</a></li><li><a href="https://github.com/dw23q1/spesh" target="_blank" rel="noopener">Code</a></li></ul>
@@ -161,6 +171,8 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
     <li><img src="img/sp-list.jpg" width="640" height="1385" loading="lazy" alt="Shopping list with a $73.05 total and the menu below it."><p>Shop from one list</p></li>
   </ul>
   <p class="tip">Prices are samples. To try the planner, open “This week” and start the free trial. You won’t be charged.</p>
+</section>
+<section>
   <div class="two case">
   <div class="paper"><div class="bill">
     <table>
@@ -189,7 +201,7 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
-<section id="smalltable">
+<section id="smalltable" class="sky">
   <div class="hd">
     <div><h2>Smalltable</h2><p>Small plans with new people in Sydney.</p></div>
     <ul class="go"><li><a href="https://fanju-maker.vercel.app/meetups?lang=en" target="_blank" rel="noopener">Try it</a></li><li><a href="https://github.com/dw23q1/fanju-maker" target="_blank" rel="noopener">Code</a></li></ul>
@@ -211,12 +223,25 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
-<section id="terminal" class="term">
+<section id="terminal" class="night">
   <div class="hd">
-    <div><h2>Research Terminal</h2><p>One card that tells me if a stock is worth more of my time.</p></div>
-    <ul class="go"><li><a href="https://github.com/dw23q1/Analyst-Terminal" target="_blank" rel="noopener">Code for my earlier dashboard</a></li></ul>
+    <div><h2>Analyst Terminal</h2><p>The market and the stocks I follow, on one screen.</p></div>
+    <ul class="go"><li><a href="https://github.com/dw23q1/Analyst-Terminal" target="_blank" rel="noopener">Code</a></li></ul>
   </div>
+  <ul class="boards">
+    <li style="--r:1.345"><img src="img/at-market.jpg" width="1170" height="870" loading="lazy" alt="Market board with the price, daily change and key levels for the S&amp;P 500, gold, copper and crude oil."><p>Check the wider market</p></li>
+    <li style="--r:1.585"><img src="img/at-watch.jpg" width="1430" height="902" loading="lazy" alt="Watchlist of Apple, Nvidia, Microsoft, Tesla and Amazon with price, change, support, resistance and a news score."><p>Compare the stocks I follow</p></li>
+  </ul>
+  <p class="tip">Prices from 24 December 2026.</p>
   <div class="two case">
+    <img class="chart" src="img/at-chart.jpg" width="822" height="524" loading="lazy" alt="Nvidia price chart with dotted lines at support, 125.33, and resistance, 164.79.">
+    <dl class="story">
+      <dt>It marks key prices</dt><dd>The dotted lines sit where the price has turned before: support below, resistance above.</dd>
+      <dt>It rates the news</dt><dd>Each headline gets a score for how much it may matter.<small>I haven’t tested whether the scores predict anything.</small></dd>
+    </dl>
+  </div>
+  <div class="sub"><h3>My newer scorecard</h3><p>One card that tells me if a stock is worth more of my time.</p></div>
+  <div class="two case card-row">
     <dl class="story">
       <dt>A weak market caps the grade</dt><dd>However good a company looks, it can’t get a top grade when the whole market is in trouble.</dd>
       <dt>Missing data stays missing</dt><dd>If I can’t find a number, the card says N/A and gives no points. It never guesses.</dd>
@@ -227,19 +252,19 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
       <p class="gate">Market check: 7 of 7 passed</p>
       <ul><li><span>Fundamentals</span><i><b style="width:100%"></b></i><em>30/30</em><small>Growth, margins, cash and debt all pass</small></li><li><span>Analysts and funds</span><i><b style="width:73%"></b></i><em>11/15</em><small>Price targets rising. Fund ownership trend: N/A</small></li><li><span>Momentum</span><i><b style="width:80%"></b></i><em>20/25</em><small>Uptrend, but behind the chip-stock ETF</small></li><li><span>Catalysts</span><i><b style="width:50%"></b></i><em>4/8</em><small>No earnings within 45 days. My own view, worth 12 more points: N/A</small></li><li><span>Valuation</span><i><b style="width:70%"></b></i><em>7/10</em><small>Not stretched. Insider sales: N/A</small></li></ul>
       <p class="wrong"><b>I’m wrong if</b> the price closes below its 200-day average (about $189.68), revenue growth drops below 10% next quarter, or free cash flow turns negative.</p>
-    </div><figcaption class="tip">NVIDIA on 20 June 2026. Shortened and translated from the original card.</figcaption></figure>
+    </div><figcaption class="tip">NVIDIA on 20 June 2026, shortened and translated. On 29 July it closed below its 200-day average, so the first warning came true.</figcaption></figure>
   </div>
 </section>
 
 <section id="path">
   <div class="hd"><h2>My path</h2></div>
   <ol class="line">
-    <li><time>Jul – Sep 2025</time><div><h3>Intellect IP Group</h3><p class="role">Digital Marketing Intern, Penang</p></div><div><p>Made 70 posts and 11 short videos about intellectual property. <a href="../" target="_blank" rel="noopener">See more of them</a>.</p><div class="posts"><img src="img/post-lb1.jpg" width="560" height="747" loading="lazy" alt="Chinese post asking which Labubu is real."><img src="img/post-bm1.jpg" width="560" height="747" loading="lazy" alt="Chinese post about the Big Mac trademark."><img src="img/post-mj1.jpg" width="560" height="560" loading="lazy" alt="English post about Disney and Universal suing Midjourney."></div></div></li>
-    <li><time>Feb 2026 – now</time><div><h3>Jacaranda Stock Market Society</h3><p class="role">Deputy Head of Equity Research, Sydney</p></div><div><p>Joined as an analyst, became senior analyst in May and deputy head in August.</p></div></li>
-    <li><time>Mar 2026</time><div><h3>TMGM</h3><p class="role">Financial Product Sales Intern, Sydney</p></div><div><p>Found leads online and introduced them to a trading platform.</p></div></li>
-    <li><time>Jun – Sep 2026</time><div><h3>Plug and Play</h3><p class="role">Investment Analyst Intern, Shanghai</p></div><div><p>Researched new industries for a venture firm, including commercial space.</p></div></li>
-    <li><time>Oct 2026 – now</time><div><h3>8bytes</h3><p class="role">Trading Strategist Intern, Penang</p></div><div><p>Working on data rules and cost limits for an AI trading agent.</p></div></li>
-    <li><time>Dec 2026 – now</time><div><h3>Spesh and Smalltable</h3><p class="role">My own products</p></div><div><p>I build them with Claude Code and Codex. I’ve used about 5.7 billion Codex tokens so far.</p></div></li>
+    <li><time>Jul – Sep 2025</time><div><h3>Intellect IP Group</h3><p class="role">Digital Marketing Intern, Penang</p><p>Made 70 posts and 11 short videos about intellectual property. <a href="../" target="_blank" rel="noopener">See more of them</a>.</p><div class="posts"><img src="img/post-lb1.jpg" width="560" height="747" loading="lazy" alt="Chinese post asking which Labubu is real."><img src="img/post-bm1.jpg" width="560" height="747" loading="lazy" alt="Chinese post about the Big Mac trademark."><img src="img/post-mj1.jpg" width="560" height="560" loading="lazy" alt="English post about Disney and Universal suing Midjourney."></div></div></li>
+    <li><time>Feb 2026 – now</time><div><h3>Jacaranda Stock Market Society</h3><p class="role">Deputy Head of Equity Research, Sydney</p><p>Joined as an analyst, became senior analyst in May and deputy head in August.</p></div></li>
+    <li><time>Mar 2026</time><div><h3>TMGM</h3><p class="role">Financial Product Sales Intern, Sydney</p><p>Found leads online and introduced them to a trading platform.</p></div></li>
+    <li><time>Jun – Sep 2026</time><div><h3>Plug and Play</h3><p class="role">Investment Analyst Intern, Shanghai</p><p>Researched new industries for a venture firm, including commercial space.</p></div></li>
+    <li><time>Oct 2026 – now</time><div><h3>8bytes</h3><p class="role">Trading Strategist Intern, Penang</p><p>Working on data rules and cost limits for an AI trading agent.</p></div></li>
+    <li><time>Now</time><div><h3>Spesh and Smalltable</h3><p class="role">My own products</p><p>I build them with Claude Code and Codex. I’ve used about 5.7 billion Codex tokens so far.</p></div></li>
   </ol>
 </section>
 
