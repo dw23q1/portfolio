@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Wei | Products I have built</title>
-<meta name="description" content="Daniel Wei makes apps for everyday problems: Spesh plans the weekly shop, and Smalltable sets up small meetups in Sydney for careers and study.">
+<meta name="description" content="Daniel Wei makes apps for everyday problems: Spesh plans the weekly shop, Smalltable sets up small meetups in Sydney, and Backtrace finds what your AI agents made.">
 <meta property="og:title" content="Daniel Wei | Products I have built">
-<meta property="og:description" content="I make apps for everyday problems: what to cook and who to meet.">
+<meta property="og:description" content="I make apps for everyday problems: what to cook, who to meet and what I’ve lost.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d9261c'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'>DW</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..850&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Three equal panels open the page. Each product then keeps its panel colour as a full band; everything about Daniel is white. */
-:root{--ink:#17181c;--mute:#5a5e68;--line:#dfe2e7;--red:#d2261b;--blue:#0a63c4;--night:#0c1016;--sky:#dfeafb;--pad:max(clamp(20px,4.6vw,72px),calc((100vw - 1320px)/2));--gap:clamp(64px,8vw,120px);
+/* Four equal panels open the page. Each product then keeps its panel colour as a full band; everything about Daniel is white. */
+:root{--ink:#17181c;--mute:#5a5e68;--line:#dfe2e7;--red:#d2261b;--blue:#0a63c4;--night:#0c1016;--sky:#dfeafb;--sun:#ffd23f;--pad:max(clamp(20px,4.6vw,72px),calc((100vw - 1320px)/2));--gap:clamp(64px,8vw,120px);
   --sans:"Archivo",-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -27,32 +27,32 @@ h2{font-weight:750;font-size:clamp(32px,3.5vw,50px);line-height:1.05;letter-spac
 h3{font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.01em}
 p{margin:0;max-width:60ch;text-wrap:pretty}
 header,section,footer{padding-inline:var(--pad)}
-.red h2,.sky h2,.night h2{font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.04em}
+.red h2,.sky h2,.night h2,.sun h2{font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.04em}
 section{padding-block:var(--gap)}
 header{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:baseline;padding-block:22px;font-size:16px}
 header b{margin-right:auto;font-size:18px}
 header a{text-decoration:none}header a:hover{text-decoration:underline}
 
 .top{padding-block:clamp(18px,2.4vw,34px) 0}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,20px);margin-top:clamp(24px,2.8vw,40px)}
+.trio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,20px);margin-top:clamp(24px,2.8vw,40px)}
 .trio a{height:clamp(400px,calc(100svh - 330px),560px);display:flex;flex-direction:column;overflow:hidden;border-radius:20px;color:#fff;text-decoration:none;padding:24px 26px 0}
-.red,.trio .r{background:var(--red);color:#fff}.sky,.trio .b{background:var(--sky);color:var(--ink)}.night,.trio .n{background:var(--night);color:#eef1f5}
+.red,.trio .r{background:var(--red);color:#fff}.sky,.trio .b{background:var(--sky);color:var(--ink)}.night,.trio .n{background:var(--night);color:#eef1f5}.sun,.trio .y{background:var(--sun);color:var(--ink)}
 .sky h2,.sky .go,.trio .b strong{color:var(--blue)}
-.red .tip,.night .tip,.night .story small{color:inherit}.night .tip,.night .story small{opacity:.72}
+.red .tip,.night .tip,.night .story small,.sun .tip,.sun .story small{color:inherit}.sun :focus-visible{outline-color:var(--ink)}.night .tip,.night .story small{opacity:.72}
 .red :focus-visible,.night :focus-visible{outline-color:#fff}
-.trio strong{font-size:clamp(26px,2.7vw,40px);line-height:1.08;letter-spacing:-.03em}
+.trio strong{font-size:clamp(26px,2.05vw,31px);line-height:1.08;letter-spacing:-.03em}
 .trio p{margin-top:4px;font-size:17px;line-height:1.4;min-height:2.8em}
 .trio .scr{flex:1;margin-top:18px}
 .trio .scr>*{width:min(78%,280px);margin-inline:auto;border-radius:22px 22px 0 0;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
 .trio .scr img{border:5px solid #fff;border-bottom:0;height:100%;object-fit:cover;object-position:top}
 .trio a:hover .scr>*{translate:0 -8px}
-.trio .n .scr img{border-color:#2f3844}
+.trio .n .scr img{border-color:#2f3844}.trio .n .scr img,.trio .y .scr img{object-position:left top}
 
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(36px,6vw,96px)}
 .why p{font-size:clamp(19px,1.6vw,22px);line-height:1.5;max-width:54ch}.why p+p{margin-top:.9em}
 
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 48px;}
-.red .hd p,.sky .hd p,.night .hd p{margin-top:14px}
+.red .hd p,.sky .hd p,.night .hd p,.sun .hd p{margin-top:14px}
 .hd>div>p{margin-top:8px;font-size:clamp(18px,1.5vw,21px)}
 .go{display:flex;gap:24px;margin:0;padding:0;list-style:none;font-weight:600}
 .phones{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
@@ -87,6 +87,7 @@ header a{text-decoration:none}header a:hover{text-decoration:underline}
 .boards{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:flex;gap:clamp(16px,2vw,32px)}
 .boards li{flex:var(--r) 1 0;min-width:0}
 .boards img,.chart{width:100%;height:auto;border:1px solid #2f3844;border-radius:14px}
+.sun .boards img,.sun .shot img{border:0;box-shadow:0 18px 40px rgb(70 50 0/.2)}
 .boards p{margin-top:14px;font-size:17px;font-weight:600;line-height:1.35}
 .sub{margin-top:clamp(64px,8vw,112px)}.sub h3{font-size:clamp(28px,2.8vw,40px);line-height:1.1;letter-spacing:-.025em}.sub p{margin-top:8px;font-size:clamp(18px,1.5vw,21px)}
 .card-row{margin-top:clamp(28px,3vw,44px)}
@@ -121,6 +122,7 @@ header a{text-decoration:none}header a:hover{text-decoration:underline}
 .shots img{flex:var(--r) 1 0;width:0;aspect-ratio:var(--r);object-fit:cover}
 footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
 
+@media(min-width:861px) and (max-width:1180px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio a{height:440px}}
 @media(max-width:860px){
   .two{grid-template-columns:minmax(0,1fr)}
   .trio{grid-template-columns:minmax(0,1fr)}
@@ -139,13 +141,14 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
 </style>
 </head>
 <body>
-<header><b>Daniel Wei</b><a href="#spesh">Spesh</a><a href="#smalltable">Smalltable</a><a href="#terminal">Analyst Terminal</a><a href="#path">My path</a><a href="https://www.linkedin.com/in/daniel-wei-869003303/" target="_blank" rel="noopener">LinkedIn</a></header>
+<header><b>Daniel Wei</b><a href="#spesh">Spesh</a><a href="#smalltable">Smalltable</a><a href="#backtrace">Backtrace</a><a href="#terminal">Analyst Terminal</a><a href="#path">My path</a><a href="https://www.linkedin.com/in/daniel-wei-869003303/" target="_blank" rel="noopener">LinkedIn</a></header>
 <main>
 <section class="top">
-  <h1>I make apps for everyday problems: <br>what to cook and who to meet.</h1>
+  <h1>I make apps for everyday problems: <br>what to cook, who to meet and what I’ve lost.</h1>
   <div class="trio">
     <a class="r" href="#spesh"><strong>Spesh</strong><p>Turns supermarket specials into a week of dinners.</p><div class="scr"><img src="img/sp-home.jpg" width="640" height="1385" alt="Spesh home screen with dishes sorted by savings."></div></a>
     <a class="b" href="#smalltable"><strong>Smalltable</strong><p>Small meetups for careers and study in Sydney.</p><div class="scr"><img src="img/st-phone.jpg" width="640" height="1385" alt="Smalltable home screen with example plans, such as swapping resumes over coffee and mock interviews."></div></a>
+    <a class="y" href="#backtrace"><strong>Backtrace</strong><p>Finds anything my AI agents made for me.</p><div class="scr"><img src="img/bt-panel.jpg" width="720" height="1160" alt="Backtrace list: two conversations waiting for a reply, then recent files."></div></a>
     <a class="n" href="#terminal"><strong>Analyst Terminal</strong><p>Tracks the market and the stocks I follow.</p><div class="scr"><img src="img/at-phone.jpg" width="640" height="1125" alt=""></div></a>
   </div>
 </section>
@@ -155,7 +158,7 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
   <div>
     <p>I was born in Malaysia, grew up in Beijing and moved to Sydney to study Finance and Political Economy. Each move taught me the same lesson: you understand a place fastest by going where things happen.</p>
     <p>Finance let me do that with companies. In Beijing I toured factories. At Plug and Play I studied industries I knew nothing about, from robots to satellites, and saw how new ideas become businesses. But I was studying things other people had made.</p>
-    <p>So I started making my own: one app for the weekly shop, and one for meeting people who can help with work or study. Finance still helps. It’s why I check the AI’s sums.</p>
+    <p>So I started making my own: one app for the weekly shop, one for meeting people who can help with work or study, and one for finding my own files again. Finance still helps. It’s why I check the AI’s sums.</p>
   </div>
 </section>
 
@@ -223,6 +226,26 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
   </div>
 </section>
 
+<section id="backtrace" class="sun">
+  <div class="hd">
+    <div><h2>Backtrace</h2><p>A Mac app that finds anything you made with an AI agent.</p></div>
+    <ul class="go"><li><a href="https://github.com/dw23q1/backtrace" target="_blank" rel="noopener">Code</a></li></ul>
+  </div>
+  <ul class="boards">
+    <li style="--r:1"><img src="img/bt-artifacts.jpg" width="1800" height="1160" loading="lazy" alt="Backtrace’s Artifacts view: files grouped by date, with a preview of a café menu page."><p>See every file, whichever agent made it</p></li>
+    <li style="--r:1"><img src="img/bt-home.jpg" width="1800" height="1160" loading="lazy" alt="Backtrace’s first view: two conversations waiting for a reply, with the open question shown on the right."><p>Catch the questions you forgot to answer</p></li>
+  </ul>
+  <p class="tip">The files and conversations in these screens are made up.</p>
+  <div class="two case">
+    <div class="shot"><img src="img/bt-search.jpg" width="1800" height="1160" loading="lazy" alt="Searching for “that Kyoto web page from last week” finds the file, a preview and the conversation it came from."></div>
+    <dl class="story">
+      <dt>The problem</dt><dd>I work with four AI agents, and each keeps its own history. I kept losing things they had already made, then asking for them again.</dd>
+      <dt>What I built</dt><dd>One shortcut searches all four. You type the half-sentence you remember, even with a word that dictation got wrong. It stays on your Mac and uses no AI.</dd>
+      <dt>The result</dt><dd>In 14 test searches, the right item was always in the top three.<small>Most were my own past messages, and I tuned the ranking on the same 14, so new searches may do worse. Next: test it on searches it hasn’t seen.</small></dd>
+    </dl>
+  </div>
+</section>
+
 <section id="terminal" class="night">
   <div class="hd">
     <div><h2>Analyst Terminal</h2><p>The market and the stocks I follow, on one screen.</p></div>
@@ -264,7 +287,7 @@ footer{padding-block:36px 52px;display:flex;flex-wrap:wrap;gap:8px 28px}
     <li><time>Mar 2026</time><div><h3>TMGM</h3><p class="role">Financial Product Sales Intern, Sydney</p><p>Found leads online and introduced them to a trading platform.</p></div></li>
     <li><time>Jun – Sep 2026</time><div><h3>Plug and Play</h3><p class="role">Investment Analyst Intern, Shanghai</p><p>Researched new industries for a venture firm, including commercial space.</p></div></li>
     <li><time>Oct 2026 – now</time><div><h3>8bytes</h3><p class="role">Trading Strategist Intern, Penang</p><p>Working on data rules and cost limits for an AI trading agent.</p></div></li>
-    <li><time>Now</time><div><h3>Spesh and Smalltable</h3><p class="role">My own products</p><p>I build them with Claude Code and Codex. I’ve used about 5.7 billion Codex tokens so far.</p></div></li>
+    <li><time>Now</time><div><h3>Spesh, Smalltable and Backtrace</h3><p class="role">My own products</p><p>I build them with Claude Code and Codex. I’ve used about 5.7 billion Codex tokens so far.</p></div></li>
   </ol>
 </section>
 
